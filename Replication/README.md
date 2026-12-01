@@ -2,41 +2,45 @@
 
 ## Requirements
 
-Python 3.11.9.
-
-```sh
-python -m pip install -r requirements.txt
-```
+Python 3.11.9. Required packages are listed in `requirements.txt`.
 
 ## Data
 
-The sample is 2013-01-04–2025-12-31. `INPUTS` contains the 30 CSMAR Excel exports listed in `config/inputs.json`, including stock trading, industry classification and market index data, with their original headers and metadata rows.
+The sample covers 24 Chinese A-share industries from 2013-01-04 to 2025-12-31.
 
-Alternatively, provide both CSV inputs:
+Place the 30 CSMAR Excel files listed in `config/inputs.json` in the `INPUTS` directory, retaining their original headers and metadata rows.
 
-- `RETURNS.csv`: `Trddt` and A,B,CA,CB,CC,CD,CE,CF,CG,CH,CI,CJ,D,E,F,G,H,I,K,L,M,N,OTH,J.
-- `INDEX.csv`: `date,ret_all_a,ret_hs300,close_all_a,close_hs300`.
+The market benchmarks are CSI All Share (000985) and CSI 300 (000300).
 
-Returns are decimals. Licensed CSMAR access is required; original data are not included. Database restrictions also apply to sharing derived data.
+Data sources, sample construction and variable transformations are described in Section 3.1 and Appendix A of the paper.
 
 ## Run
 
-Use a new output directory:
+Original analyses:
 
 ```sh
 python run.py --csmar-dir INPUTS --output RESULTS
 ```
 
-Or use the paired CSV inputs:
+Additional robustness analyses:
 
 ```sh
-python run.py --returns-csv RETURNS.csv --market-csv INDEX.csv --output RESULTS
+python robustness.py --csmar-dir INPUTS --output RESULTS_ROBUSTNESS
 ```
 
 ## Results
 
-- `RESULTS/tables/`: 25 numerical tables.
-- `RESULTS/figures/`: Figures 2–5 and D1, PNG at 700 dpi.
-- `RESULTS/replications/`: Monte Carlo, source recovery, sensitivity and Bootstrap replication data.
-- `RESULTS/TCI_interval.csv`: paired Original minus All Share Row TCI mean and 95% interval (24 sectors, H=10).
-- `RESULTS/PCA_summary.csv`: PCA comparisons, variation shares and rank diagnostics reported in the text and Appendix F.
+The original analyses produce numerical tables, figures, simulation results and bootstrap results in `RESULTS`.
+
+The additional analyses produce the following files in `RESULTS_ROBUSTNESS`:
+
+| File | Analysis | Paper tables |
+|---|---|---|
+| historical_mean.csv | Historical mean forecast comparison | G3 |
+| ridge_sensitivity.csv | Ridge penalty sensitivity | G4–G6 |
+| regularized_var.csv | Elastic Net VAR | F5 |
+| extended_robustness.csv | Extended bootstrap and VAR(2) | 6, F2–F4 |
+
+## Methodology
+
+Model specifications are described in Section 3 of the paper. Detailed parameter settings, random seeds and computational procedures are documented in Appendices E–H and the corresponding Python scripts.
