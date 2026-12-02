@@ -39,7 +39,7 @@ The additional analyses produce the following files in `RESULTS_ROBUSTNESS`:
 | historical_mean.csv | Historical mean forecast comparison | G3 |
 | ridge_sensitivity.csv | Ridge penalty sensitivity | G4–G6 |
 | regularized_var.csv | Elastic Net VAR | F5 |
-| extended_robustness.csv | Extended bootstrap and VAR(2) | 6, F2–F4 |
+| extended_robustness.csv | Extended bootstrap and VAR(2) | F2–F4 |
 
 ## Methodology
 
